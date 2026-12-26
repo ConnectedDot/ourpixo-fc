@@ -34,7 +34,7 @@ npm run build
 
 ## Deployment note
 
-The Cloudflare Worker serves the built Vite assets and implements the `/api/drive/*` endpoints using the Google Drive REST API. Configure `DRIVE_ROOT_FOLDER_ID`, `GOOGLE_CLIENT_EMAIL`, and `GOOGLE_PRIVATE_KEY` as Worker variables/secrets (or provide `GOOGLE_SERVICE_ACCOUNT_JSON`), then run `npm run build` followed by `npx wrangler deploy`. The folder deep links use query-state (`?path=...`) rather than server-side pathname routes, so they work without additional SPA rewrites.
+The Cloudflare Worker serves the built Vite assets and implements the `/api/drive/*` endpoints using the Google Drive REST API. Configure `DRIVE_ROOT_FOLDER_ID`, `GOOGLE_CLIENT_EMAIL`, and `GOOGLE_PRIVATE_KEY` as **Worker runtime** variables/secrets (or provide `GOOGLE_SERVICE_ACCOUNT_JSON`); build-setting variables are not passed into the running Worker. Then run `npm run build` followed by `npx wrangler deploy`. The folder deep links use query-state (`?path=...`) rather than server-side pathname routes, so they work without additional SPA rewrites.
 
 The existing Vercel API handlers remain available for Vercel deployments. Cloudflare uses `worker.ts`; it does not run Vercel-style handlers from the `api/` directory.
 

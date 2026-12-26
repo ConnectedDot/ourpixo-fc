@@ -137,7 +137,12 @@ async function driveRequest<T>(env: Env, path: string, params?: URLSearchParams)
 async function listDrive(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const folderId = (url.searchParams.get("folderId") || env.DRIVE_ROOT_FOLDER_ID || "").trim();
-  if (!folderId) return Response.json({ error: "Missing folderId" }, { status: 400 });
+  if (!folderId) {
+    return Response.json(
+      { error: "Missing folderId: configure DRIVE_ROOT_FOLDER_ID in the Worker runtime environment" },
+      { status: 400 },
+    );
+  }
 
   const requestedPageSize = Number(url.searchParams.get("pageSize") || 100);
   const pageSize = Number.isFinite(requestedPageSize)
