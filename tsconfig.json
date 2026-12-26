@@ -12,5 +12,5 @@
 		"jsx": "react-jsx",
 		"types": ["node"]
 	},
-	"include": ["src", "drive"]
+	"include": ["src", "drive", "worker.ts"]
 }
