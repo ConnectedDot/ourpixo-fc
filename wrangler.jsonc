@@ -2,6 +2,10 @@
   "name": "ourpixo-fc",
   "main": "./worker.ts",
   "compatibility_date": "2026-12-26",
+  "vars": {
+    "DRIVE_ROOT_FOLDER_ID": "1rRqrYDxaVymIVgDi4-HuPJ5zUyP7D66A",
+    "GOOGLE_CLIENT_EMAIL": "imagely-gallery-service@picture-gallery-489810.iam.gserviceaccount.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
